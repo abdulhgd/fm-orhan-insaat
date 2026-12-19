@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FM ORHAN İNŞAAT | Geleceğin Yaşam Alanları</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121212',
+                        surface: '#1A1A1A',
+                        surfaceLight: '#242424',
+                        gold: '#C88A3B',
+                        goldLight: '#E0A458',
+                        offwhite: '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Utilities */
+        body {
+            background-color: #121212;
+            color: #F5F5F5;
+            overflow-x: hidden;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(18, 18, 18, 0.92) 0%, rgba(18, 18, 18, 0.65) 50%, rgba(18, 18, 18, 0.45) 100%),
+                              url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Before / After Slider Custom Styles */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            border-right: 3px solid #C88A3B;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: #C88A3B;
+            color: #121212;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: ew-resize;
+            box-shadow: 0 0 20px rgba(200, 138, 59, 0.6);
+            z-index: 20;
+        }
+        /* Glassmorphism */
+        .glass {
+            background: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-dark">
+
+    <!-- 1. HEADER -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#anasayfa" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg border-2 border-gold flex items-center justify-center text-gold font-serif font-bold text-lg group-hover:bg-gold group-hover:text-dark transition-colors">
+                    FM
+                </div>
+                <div>
+                    <span class="block font-serif text-lg sm:text-xl font-bold tracking-wider text-offwhite leading-none">FM ORHAN</span>
+                    <span class="block text-[10px] tracking-[0.25em] text-gold font-medium mt-1">İNŞAAT &amp; MİMARLIK</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-offwhite/80">
+                <a href="#anasayfa" class="hover:text-gold transition-colors">Anasayfa</a>
+                <a href="#projeler" class="hover:text-gold transition-colors">Projeler</a>
+                <a href="#donusum" class="hover:text-gold transition-colors">Kentsel Dönüşüm</a>
+                <a href="#hizmetler" class="hover:text-gold transition-colors">Hizmetler</a>
+                <a href="#iletisim" class="hover:text-gold transition-colors">İletişim</a>
+            </nav>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#iletisim" class="hidden sm:inline-flex items-center gap-2 bg-gold hover:bg-goldLight text-dark font-semibold text-sm px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-gold/20">
+                    <span>Teklif Al</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Menüyü Aç" class="md:hidden p-2 rounded-lg text-offwhite hover:bg-surfaceLight transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 glass rounded-2xl p-4 flex flex-col gap-3 text-sm font-medium">
+            <a href="#anasayfa" class="mobile-link px-3 py-2 rounded-lg hover:bg-surfaceLight hover:text-gold">Anasayfa</a>
+            <a href="#projeler" class="mobile-link px-3 py-2 rounded-lg hover:bg-surfaceLight hover:text-gold">Projeler</a>
+            <a href="#donusum" class="mobile-link px-3 py-2 rounded-lg hover:bg-surfaceLight hover:text-gold">Kentsel Dönüşüm</a>
+            <a href="#hizmetler" class="mobile-link px-3 py-2 rounded-lg hover:bg-surfaceLight hover:text-gold">Hizmetler</a>
+            <a href="#iletisim" class="mobile-link px-3 py-2 rounded-lg bg-gold text-dark text-center font-semibold mt-1">Teklif Al</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="anasayfa" class="hero-bg relative min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/80 border border-gold/30 text-gold text-xs font-semibold tracking-widest uppercase">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span>1998'den Beri Mimari Mükemmellik</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-offwhite">
+                    Geleceğin Yaşam Alanlarını <span class="text-gold italic">İnşa Ediyoruz</span>
+                </h1>
+                <p class="text-base sm:text-lg text-offwhite/80 max-w-2xl leading-relaxed">
+                    Depreme dayanıklı modern mühendislik, zamansız mimari estetik ve şeffaf şantiye yönetimi ile İzmir ve çevresinde prestijli konutlar ve ticari projeler üretiyoruz.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#projeler" class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-dark font-semibold px-7 py-4 rounded-xl transition-all shadow-xl shadow-gold/25">
+                        <span>Projeleri İncele</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#iletisim" class="inline-flex items-center justify-center gap-2 bg-surface/70 hover:bg-surface border border-white/15 text-offwhite font-medium px-7 py-4 rounded-xl backdrop-blur-md transition-all">
+                        <i data-lucide="calculator" class="w-5 h-5 text-gold"></i>
+                        <span>Ücretsiz Keşif / Teklif Al</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#rakamlar" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 text-offwhite/60 hover:text-gold transition-colors">
+            <span class="text-[11px] tracking-[0.2em] uppercase">Keşfet</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
+        </a>
+    </section>
+
+    <!-- 3. ANIMATED STATS BAND -->
+    <section id="rakamlar" class="bg-surface border-y border-white/5 py-12 px-4 sm:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <div class="reveal p-4">
+                <div class="font-serif text-4xl sm:text-5xl font-bold text-gold flex items-center justify-center">
+                    <span class="counter" data-target="25">0</span><span>+</span>
+                </div>
+                <p class="text-xs sm:text-sm text-offwhite/70 mt-2 uppercase tracking-wider font-medium">Yıllık Tecrübe</p>
+            </div>
+            <div class="reveal p-4">
+                <div class="font-serif text-4xl sm:text-5xl font-bold text-gold flex items-center justify-center">
+                    <span class="counter" data-target="140">0</span><span>+</span>
+                </div>
+                <p class="text-xs sm:text-sm text-offwhite/70 mt-2 uppercase tracking-wider font-medium">Tamamlanan Proje</p>
+            </div>
+            <div class="reveal p-4">
+                <div class="font-serif text-4xl sm:text-5xl font-bold text-gold flex items-center justify-center">
+                    <span class="counter" data-target="1850">0</span><span>+</span>
+                </div>
+                <p class="text-xs sm:text-sm text-offwhite/70 mt-2 uppercase tracking-wider font-medium">Teslim Edilen Daire</p>
+            </div>
+            <div class="reveal p-4">
+                <div class="font-serif text-4xl sm:text-5xl font-bold text-gold flex items-center justify-center">
+                    <span>%</span><span class="counter" data-target="98">0</span>
+                </div>
+                <p class="text-xs sm:text-sm text-offwhite/70 mt-2 uppercase tracking-wider font-medium">Zamanında Teslim</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PROJECTS PORTFOLIO -->
+    <section id="projeler" class="py-20 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+                <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Portföy &amp; Şantiye Takibi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2">Seçkin Projelerimiz</h2>
+                <p class="text-offwhite/70 mt-3 max-w-xl text-sm sm:text-base">
+                    Devam eden şantiyelerimizin anlık ilerleme yüzdelerini inceleyin veya teslim ettiğimiz ödüllü yapıları keşfedin.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-2" id="project-filters">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold text-dark">Tümü</button>
+                <button data-filter="ongoing" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-surface border border-white/10 text-offwhite/80 hover:border-gold/50">Devam Eden</button>
+                <button data-filter="completed" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-surface border border-white/10 text-offwhite/80 hover:border-gold/50">Tamamlanan</button>
+                <button data-filter="transformation" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-surface border border-white/10 text-offwhite/80 hover:border-gold/50">Kentsel Dönüşüm</button>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <!-- JS ile dinamik doldurulacak -->
+        </div>
+    </section>
+
+    <!-- 5. BEFORE / AFTER URBAN TRANSFORMATION SLIDER -->
+    <section id="donusum" class="py-20 bg-surface border-y border-white/5 px-4 sm:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Öncesi / Sonrası Karşılaştırma</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2">Kentsel Dönüşümde Güven</h2>
+                <p class="text-offwhite/70 mt-3 text-sm sm:text-base">
+                    Ortadaki çubuğu sağa veya sola kaydırarak eski yapıların FM Orhan İnşaat imzası ile nasıl modern ve depreme dayanıklı yaşam alanlarına dönüştüğünü görün.
+                </p>
+            </div>
+
+            <div class="reveal max-w-5xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                <div class="ba-container aspect-[16/9] sm:aspect-[21/10] w-full bg-dark" id="ba-slider">
+                    <!-- AFTER Image (Right / Background) -->
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+                         onerror="this.src='https://placehold.co/1200x600/1A1A1A/C88A3B?text=Sonrasi+-+Modern+Bina'"
+                         alt="Dönüşüm Sonrası Modern Bina" class="w-full h-full object-cover pointer-events-none">
+                    <span class="absolute top-4 right-4 z-10 bg-gold text-dark text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider shadow-lg">
+                        Sonrası (2026)
+                    </span>
+
+                    <!-- BEFORE Image (Left / Clipped Overlay) -->
+                    <div class="ba-before" id="ba-before">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80"
+                             onerror="this.src='https://placehold.co/1200x600/2A2A2A/FFFFFF?text=Oncesi+-+Eski+Yapi'"
+                             alt="Dönüşüm Öncesi Eski Yapı" class="w-full h-full object-cover grayscale contrast-125 pointer-events-none" id="ba-before-img">
+                        <span class="absolute top-4 left-4 z-10 bg-dark/85 text-offwhite border border-white/20 text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider">
+                            Öncesi
+                        </span>
+                    </div>
+
+                    <!-- Drag Handle -->
+                    <div class="ba-handle" id="ba-handle" aria-label="Karşılaştırma Çubuğu">
+                        <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SERVICES SECTION -->
+    <section id="hizmetler" class="py-20 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Uzmanlık Alanlarımız</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2">Uçtan Uca İnşaat Hizmetleri</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Service 1 -->
+            <div class="reveal group bg-surface border border-white/5 hover:border-gold/50 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+                <div class="w-14 h-14 rounded-xl bg-dark border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-dark transition-colors">
+                    <i data-lucide="building-2" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Anahtar Teslim İnşaat</h3>
+                <p class="text-sm text-offwhite/70 leading-relaxed">
+                    Zemin etüdünden iskan alımına kadar tüm mühendislik, ruhsat ve uygulama süreçlerini tek elden, zamanında teslim garantisiyle yönetiyoruz.
+                </p>
+            </div>
+            <!-- Service 2 -->
+            <div class="reveal group bg-surface border border-white/5 hover:border-gold/50 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+                <div class="w-14 h-14 rounded-xl bg-dark border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-dark transition-colors">
+                    <i data-lucide="refresh-cw" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Kentsel Dönüşüm</h3>
+                <p class="text-sm text-offwhite/70 leading-relaxed">
+                    Riskli yapı tespiti, devlet destekleri danışmanlığı ve hak sahipleriyle şeffaf sözleşme süreçleriyle güvenli yarınlar kuruyoruz.
+                </p>
+            </div>
+            <!-- Service 3 -->
+            <div class="reveal group bg-surface border border-white/5 hover:border-gold/50 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+                <div class="w-14 h-14 rounded-xl bg-dark border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-dark transition-colors">
+                    <i data-lucide="handshake" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Arsa Karşılığı İnşaat</h3>
+                <p class="text-sm text-offwhite/70 leading-relaxed">
+                    Arsanızın konumuna en yüksek değeri katacak fizibilite çalışmalarını yapıyor, adil paylaşım oranlarıyla kat karşılığı projeler geliştiriyoruz.
+                </p>
+            </div>
+            <!-- Service 4 -->
+            <div class="reveal group bg-surface border border-white/5 hover:border-gold/50 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+                <div class="w-14 h-14 rounded-xl bg-dark border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-dark transition-colors">
+                    <i data-lucide="compass" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Mimari Projelendirme</h3>
+                <p class="text-sm text-offwhite/70 leading-relaxed">
+                    Estetik, fonksiyonellik ve enerji verimliliğini birleştiren 3D görselleştirme, statik ve iç mimari tasarım çözümleri sunuyoruz.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. QUICK LEAD / CONTACT FORM -->
+    <section id="iletisim" class="py-20 bg-surface border-t border-white/5 px-4 sm:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
+            <!-- Info Side -->
+            <div class="lg:col-span-5 reveal space-y-6">
+                <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Ücretsiz Keşif &amp; Danışmanlık</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Arsanızı Değerlendirelim veya Projenizi Planlayalım</h2>
+                <p class="text-offwhite/70 text-sm sm:text-base leading-relaxed">
+                    Bilgilerinizi bırakın, uzman mühendis ve mimar ekibimiz 24 saat içinde sizi arayarak ücretsiz ön fizibilite ve fiyat teklifi sunsun.
+                </p>
+
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-dark border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">İlgili / Muhatap Kişi</h4>
+                            <p class="text-sm text-gold font-medium">Cebrail Orhan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-dark border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">Merkez Ofis</h4>
+                            <p class="text-sm text-offwhite/60">İzmir / Türkiye</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-dark border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">Telefon / WhatsApp</h4>
+                            <p class="text-sm text-offwhite/60">05XX XXX XX XX</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-dark border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">E-Posta</h4>
+                            <p class="text-sm text-offwhite/60">info@fmorhaninsaat.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Side -->
+            <div class="lg:col-span-7 reveal">
+                <form id="contact-form" class="bg-dark border border-white/10 rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-xs font-medium text-offwhite/80 mb-2">Ad Soyad *</label>
+                            <input type="text" id="name" required placeholder="Örn: Ahmet Yılmaz"
+                                   class="w-full bg-surface border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-xs font-medium text-offwhite/80 mb-2">Telefon Numarası *</label>
+                            <input type="tel" id="phone" required placeholder="05XX XXX XX XX"
+                                   class="w-full bg-surface border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="type" class="block text-xs font-medium text-offwhite/80 mb-2">Proje / Arsa Tipi</label>
+                        <select id="type"
+                                class="w-full bg-surface border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                            <option value="Arsa Karşılığı İnşaat">Arsa Karşılığı İnşaat</option>
+                            <option value="Kentsel Dönüşüm">Kentsel Dönüşüm</option>
+                            <option value="Anahtar Teslim Villa / Konut">Anahtar Teslim Villa / Konut</option>
+                            <option value="Daire Satın Alma Talebi">Daire Satın Alma Talebi</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs font-medium text-offwhite/80 mb-2">Kısa Mesajınız (İlçe, m² vb.)</label>
+                        <textarea id="message" rows="4" placeholder="Arsanızın konumu veya projeniz hakkında kısaca bilgi verebilirsiniz..."
+                                  class="w-full bg-surface border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-offwhite outline-none transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold hover:bg-goldLight text-dark font-semibold py-4 rounded-xl transition-all shadow-lg shadow-gold/20 flex items-center justify-center gap-2">
+                        <span>Ücretsiz Teklif &amp; Keşif Talep Et</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark border-t border-white/5 py-8 px-4 sm:px-8 lg:px-16 text-center text-xs text-offwhite/50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 FM Orhan İnşaat. Tüm hakları saklıdır.</p>
+            <p class="text-offwhite/40">Dijital Satış Ofisi Prototipi</p>
+        </div>
+    </footer>
+
+    <!-- 8. FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%20Cebrail%20Bey,%20projeleriniz%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hızlı İletişim"
+       class="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm px-4 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline">WhatsApp • Cebrail Orhan</span>
+    </a>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-surface border border-white/10 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto">
+            <div class="relative aspect-video">
+                <img id="modal-img" src="" alt="Proje Detay" class="w-full h-full object-cover">
+                <button id="modal-close" aria-label="Kapat" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-dark/80 hover:bg-gold hover:text-dark text-offwhite flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modal-badge" class="absolute bottom-4 left-4 bg-gold text-dark text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <div>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-offwhite"></h3>
+                    <p id="modal-location" class="text-sm text-gold mt-1 flex items-center gap-1.5"></p>
+                </div>
+                <p id="modal-desc" class="text-sm text-offwhite/75 leading-relaxed"></p>
+                <div class="grid grid-cols-3 gap-4 py-4 border-y border-white/10 text-center">
+                    <div>
+                        <span class="block text-xs text-offwhite/50">Alan</span>
+                        <span id="modal-area" class="block font-semibold text-sm sm:text-base mt-0.5"></span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-offwhite/50">Daire Tipi</span>
+                        <span id="modal-rooms" class="block font-semibold text-sm sm:text-base mt-0.5"></span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-offwhite/50">Teslim</span>
+                        <span id="modal-year" class="block font-semibold text-sm sm:text-base mt-0.5"></span>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="#iletisim" id="modal-cta" class="flex-1 bg-gold hover:bg-goldLight text-dark font-semibold text-sm py-3 rounded-xl text-center transition-colors">
+                        Bu Proje İçin Fiyat Al
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-24 right-4 sm:right-8 z-50 hidden glass border-l-4 border-gold text-offwhite px-5 py-4 rounded-xl shadow-2xl max-w-sm">
+        <div class="flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+            <div>
+                <h4 class="font-semibold text-sm">Talebiniz Alındı!</h4>
+                <p class="text-xs text-offwhite/70 mt-1">Uzman ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sample Project Data
+        const projects = [
+            {
+                id: 1,
+                title: "Aura Terrace Rezidans",
+                location: "Karşıyaka / İzmir",
+                category: "ongoing",
+                statusLabel: "Devam Eden • %78",
+                year: "2026 Q4",
+                area: "145 - 210 m²",
+                rooms: "3+1 / 4+1",
+                progress: 78,
+                breakdown: "Temel %100 • Kaba İnşaat %85 • İç Tasarım %40",
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
+                desc: "Deniz manzaralı geniş terasları, akıllı ev otomasyonu ve kapalı otoparkı ile modern şehir yaşamının yeni simgesi."
+            },
+            {
+                id: 2,
+                title: "Zephyr Kıyı Villaları",
+                location: "Urla / İzmir",
+                category: "ongoing",
+                statusLabel: "Devam Eden • %42",
+                year: "2027 Q2",
+                area: "280 - 360 m²",
+                rooms: "5+1 Müstakil",
+                progress: 42,
+                breakdown: "Temel %100 • Kaba İnşaat %60 • Cephe %10",
+                image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
+                desc: "Doğayla iç içe, özel yüzme havuzlu ve yüksek enerji verimliliğine sahip ultra lüks müstakil villa projesi."
+            },
+            {
+                id: 3,
+                title: "The Meridian Pavilion",
+                location: "Bornova / İzmir",
+                category: "completed",
+                statusLabel: "Tamamlandı",
+                year: "2025",
+                area: "120 - 185 m²",
+                rooms: "2+1 / 3+1",
+                progress: 100,
+                breakdown: "Proje %100 Tamamlandı • Yaşam Başladı",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+                desc: "Ödüllü peyzaj mimarisi, sosyal donatı alanları ve metroya yürüme mesafesiyle yüksek yatırım değeri sunan konut projesi."
+            },
+            {
+                id: 4,
+                title: "Göztepe Yenilenme Konutları",
+                location: "Konak / İzmir",
+                category: "transformation",
+                statusLabel: "Kentsel Dönüşüm",
+                year: "2025",
+                area: "135 - 165 m²",
+                rooms: "3+1",
+                progress: 100,
+                breakdown: "Güvenli Teslim • Depreme Tam Uyumlu",
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+                desc: "1980 yapımı riskli yapının yerine radye temel ve C35 beton teknolojisiyle inşa edilen modern kentsel dönüşüm projesi."
+            },
+            {
+                id: 5,
+                title: "Ascent Heights Evleri",
+                location: "Kemalpaşa / İzmir",
+                category: "completed",
+                statusLabel: "Tamamlandı",
+                year: "2024",
+                area: "160 - 240 m²",
+                rooms: "3+1 / 4+1",
+                progress: 100,
+                breakdown: "Proje %100 Tamamlandı • İskan Alındı",
+                image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
+                desc: "Yeşil alanlara hakim konumu, ferah iç mekanları ve birinci sınıf malzeme kalitesiyle aile yaşamına özel tasarım."
+            },
+            {
+                id: 6,
+                title: "Bostanlı Modern Dönüşüm",
+                location: "Karşıyaka / İzmir",
+                category: "transformation",
+                statusLabel: "Dönüşüm • %65",
+                year: "2026 Q3",
+                area: "140 m²",
+                rooms: "3+1",
+                progress: 65,
+                breakdown: "Temel %100 • Kaba İnşaat %90 • İnce İşler %25",
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+                desc: "Hak sahiplerinin tüm beklentileri gözetilerek tasarlanan, kapalı otoparklı ve modern cepheli kentsel dönüşüm projesi."
+            }
+        ];
+
+        const grid = document.getElementById('projects-grid');
+
+        function renderProjects(filter = 'all') {
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'group bg-surface border border-white/10 hover:border-gold/50 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex flex-col';
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/800x600/1A1A1A/C88A3B?text=FM+Orhan+Proje'" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-3 left-3 bg-dark/85 backdrop-blur-md text-gold border border-gold/40 text-[11px] font-bold px-3 py-1 rounded-lg uppercase tracking-wider">
+                            ${p.statusLabel}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-offwhite group-hover:text-gold transition-colors">${p.title}</h3>
+                            <p class="text-xs text-offwhite/60 mt-1 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i> ${p.location} • ${p.year}
+                            </p>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-medium">
+                                <span class="text-offwhite/70">İnşaat İlerlemesi</span>
+                                <span class="text-gold">%${p.progress}</span>
+                            </div>
+                            <div class="w-full h-2 bg-dark rounded-full overflow-hidden">
+                                <div class="h-full bg-gold rounded-full transition-all duration-700" style="width: ${p.progress}%"></div>
+                            </div>
+                            <p class="text-[10px] text-offwhite/50 truncate">${p.breakdown}</p>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(p));
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Initial render
+        renderProjects('all');
+
+        // Filter buttons logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-surface border border-white/10 text-offwhite/80 hover:border-gold/50';
+                });
+                btn.className = 'filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold text-dark';
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('project-modal');
+        function openModal(p) {
+            document.getElementById('modal-img').src = p.image;
+            document.getElementById('modal-badge').textContent = p.statusLabel;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-location').innerHTML = `<i data-lucide="map-pin" class="w-4 h-4"></i> ${p.location}`;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-area').textContent = p.area;
+            document.getElementById('modal-rooms').textContent = p.rooms;
+            document.getElementById('modal-year').textContent = p.year;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('modal-cta').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('glass', 'shadow-xl', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('glass', 'shadow-xl', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Reveal & Animated Counters
+        let countersStarted = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.closest('#rakamlar') && !countersStarted) {
+                        countersStarted = true;
+                        document.querySelectorAll('.counter').forEach(counter => {
+                            const target = +counter.dataset.target;
+                            const duration = 1500;
+                            const step = target / (duration / 16);
+                            let current = 0;
+                            const update = () => {
+                                current += step;
+                                if (current < target) {
+                                    counter.textContent = Math.floor(current).toLocaleString('tr-TR');
+                                    requestAnimationFrame(update);
+                                } else {
+                                    counter.textContent = target.toLocaleString('tr-TR');
+                                }
+                            };
+                            update();
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Before / After Slider Logic
+        const slider = document.getElementById('ba-slider');
+        const beforeDiv = document.getElementById('ba-before');
+        const beforeImg = document.getElementById('ba-before-img');
+        const handle = document.getElementById('ba-handle');
+        let isDragging = false;
+
+        function syncBeforeImgWidth() {
+            beforeImg.style.width = slider.offsetWidth + 'px';
+        }
+        window.addEventListener('resize', syncBeforeImgWidth);
+        window.addEventListener('load', syncBeforeImgWidth);
+
+        function moveSlider(clientX) {
+            const rect = slider.getBoundingClientRect();
+            let pos = ((clientX - rect.left) / rect.width) * 100;
+            pos = Math.max(5, Math.min(95, pos));
+            beforeDiv.style.width = pos + '%';
+            handle.style.left = pos + '%';
+        }
+
+        handle.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+
+        handle.addEventListener('touchstart', () => isDragging = true, { passive: true });
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => {
+            if (isDragging) moveSlider(e.touches[0].clientX);
+        }, { passive: true });
+
+        slider.addEventListener('click', (e) => moveSlider(e.clientX));
+
+        // Contact Form Submission Toast
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        });
+    </script>
+</body>
+</html>
