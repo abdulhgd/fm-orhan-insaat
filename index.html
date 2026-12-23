@@ -746,19 +746,6 @@
         });
     </script>
 
-<form id="teklifFormu">
-  <input id="adSoyad" type="text" placeholder="Ahmet Yılmaz" required />
-  <input id="telefon" type="tel" placeholder="05XX XXX XX XX" required />
-  <select id="projeTipi">
-    <option value="Arsa Karşılığı İnşaat">Arsa Karşılığı İnşaat</option>
-    <option value="Anahtar Teslim">Anahtar Teslim</option>
-    <option value="Kentsel Dönüşüm">Kentsel Dönüşüm</option>
-  </select>
-  <textarea id="mesaj" placeholder="Arsanızın konumu veya projeniz hakkında kısaca bilgi verebilirsiniz..."></textarea>
-
-  <button type="submit">Ücretsiz Teklif &amp; Keşif Talep Et</button>
-</form>
-
 
 
 
@@ -767,30 +754,34 @@
 <script>
   const HEDEF_WHATSAPP = "905061859203"; // Cebrail Orhan WhatsApp numarası
 
-  document.getElementById("teklifFormu").addEventListener("submit", function (e) {
-    e.preventDefault();
+  document.getElementById("teklifFormu")?.addEventListener("submit", function (e) {
+  e.preventDefault();
 
-    const adSoyad = document.getElementById("adSoyad").value.trim();
-    const telefon = document.getElementById("telefon").value.trim();
-    const projeTipi = document.getElementById("projeTipi").value.trim();
-    const mesaj = document.getElementById("mesaj").value.trim();
+  const hedef = typeof HEDEF_WHATSAPP !== "undefined" ? HEDEF_WHATSAPP : "905061859203";
+  const adSoyad = document.getElementById("adSoyad")?.value.trim() || "";
+  const telefon = document.getElementById("telefon")?.value.trim() || "";
+  const projeTipi = document.getElementById("projeTipi")?.value.trim() || "";
+  const mesaj = document.getElementById("mesaj")?.value.trim() || "";
 
-    if (!adSoyad || !telefon) {
-      alert("Lütfen Ad Soyad ve Telefon Numarası alanlarını doldurun.");
-      return;
-    }
+  if (!adSoyad || !telefon) {
+    alert("Lütfen Ad Soyad ve Telefon Numarası alanlarını doldurun.");
+    return;
+  }
 
-    const metin = [
-      "Yeni Keşif / Teklif Talebi (FM Orhan İnşaat)",
-      `Ad Soyad: ${adSoyad}`,
-      `Telefon: ${telefon}`,
-      `Proje / Arsa Tipi: ${projeTipi}`,
-      `Mesaj: ${mesaj || "-"}`
-    ].join("\n");
+  const metin = [
+    "Yeni Keşif / Teklif Talebi (FM Orhan İnşaat)",
+    `Ad Soyad: ${adSoyad}`,
+    `Telefon: ${telefon}`,
+    `Proje / Arsa Tipi: ${projeTipi}`,
+    `Mesaj: ${mesaj || "-"}`
+  ].join("\n");
 
-    const url = `https://wa.me/${HEDEF_WHATSAPP}?text=${encodeURIComponent(metin)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
+  const url = `https://wa.me/${hedef}?text=${encodeURIComponent(metin)}`;
+  const pencere = window.open(url, "_blank", "noopener,noreferrer");
+  if (!pencere) {
+    window.location.href = url;
+  }
+});
 </script>
 
 
