@@ -764,7 +764,34 @@
 
 
 
+<script>
+  const HEDEF_WHATSAPP = "905061859203"; // Cebrail Orhan WhatsApp numarası
 
+  document.getElementById("teklifFormu").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const adSoyad = document.getElementById("adSoyad").value.trim();
+    const telefon = document.getElementById("telefon").value.trim();
+    const projeTipi = document.getElementById("projeTipi").value.trim();
+    const mesaj = document.getElementById("mesaj").value.trim();
+
+    if (!adSoyad || !telefon) {
+      alert("Lütfen Ad Soyad ve Telefon Numarası alanlarını doldurun.");
+      return;
+    }
+
+    const metin = [
+      "Yeni Keşif / Teklif Talebi (FM Orhan İnşaat)",
+      `Ad Soyad: ${adSoyad}`,
+      `Telefon: ${telefon}`,
+      `Proje / Arsa Tipi: ${projeTipi}`,
+      `Mesaj: ${mesaj || "-"}`
+    ].join("\n");
+
+    const url = `https://wa.me/${HEDEF_WHATSAPP}?text=${encodeURIComponent(metin)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+</script>
 
 
 
